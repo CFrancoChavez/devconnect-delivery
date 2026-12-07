@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -30,6 +31,16 @@ async function AuthenticatedDashboard() {
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
         Account role: {session.user.role}
       </p>
+      {session.user.role === "DEVELOPER" && (
+        <p className="mt-4">
+          <Link
+            href="/dashboard/profile"
+            className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
+          >
+            Create or edit your developer profile
+          </Link>
+        </p>
+      )}
       <form action={logoutAction} className="mt-6">
         <LogoutButton />
       </form>

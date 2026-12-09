@@ -41,6 +41,14 @@ async function AuthenticatedDashboard() {
           </Link>
         </p>
       )}
+      <p className="mt-4">
+        <Link
+          href="/dashboard/inquiries"
+          className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
+        >
+          View your project inquiries
+        </Link>
+      </p>
       <form action={logoutAction} className="mt-6">
         <LogoutButton />
       </form>

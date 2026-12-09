@@ -10,9 +10,13 @@ export type DeveloperProfileFormValues = {
 
 export type DeveloperProfileFormField = keyof DeveloperProfileFormValues;
 
+export type DeveloperProfileFormAction = "save" | "delete";
+
 export type DeveloperProfileFormState = {
   status: "idle" | "error" | "success";
   message: string;
+  hasProfile: boolean;
+  action: DeveloperProfileFormAction | null;
   fieldErrors?: Partial<Record<DeveloperProfileFormField, string>>;
 };
 

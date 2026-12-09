@@ -1,8 +1,9 @@
 "use client";
 
-import { saveDeveloperProfileAction } from "@/app/actions/developerProfile";
+import { developerProfileAction } from "@/app/actions/developerProfile";
 import {
   emptyDeveloperProfileFormValues,
+  type DeveloperProfileFormAction,
   type DeveloperProfileFormState,
   type DeveloperProfileFormValues,
 } from "@/types/developerProfileForm";
@@ -10,36 +11,66 @@ import { useActionState, useState } from "react";
 
 type DeveloperProfileFormProps = {
   initialValues: DeveloperProfileFormValues;
+  hasProfile: boolean;
 };
 
 const fieldClassName =
   "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50";
 
-function getInitialState(): DeveloperProfileFormState {
+function getInitialState(hasProfile: boolean): DeveloperProfileFormState {
   return {
     status: "idle",
     message: "",
+    hasProfile,
+    action: null,
   };
 }
 
 export function DeveloperProfileForm({
   initialValues = emptyDeveloperProfileFormValues,
+  hasProfile: initialHasProfile,
 }: DeveloperProfileFormProps) {
   const [state, formAction, isPending] = useActionState(
-    saveDeveloperProfileAction,
-    getInitialState(),
+    developerProfileAction,
+    getInitialState(initialHasProfile),
   );
   const [values, setValues] = useState(initialValues);
+  const [editedAfterDeletion, setEditedAfterDeletion] = useState(false);
+  const [pendingAction, setPendingAction] =
+    useState<DeveloperProfileFormAction | null>(null);
+  const displayValues =
+    state.action === "delete" && !state.hasProfile && !editedAfterDeletion
+      ? emptyDeveloperProfileFormValues
+      : values;
 
   function updateField<Field extends keyof DeveloperProfileFormValues>(
     field: Field,
     value: DeveloperProfileFormValues[Field],
   ) {
-    setValues((currentValues) => ({ ...currentValues, [field]: value }));
+    const isNewProfile =
+      state.action === "delete" && !state.hasProfile && !editedAfterDeletion;
+    setValues((currentValues) => ({
+      ...(isNewProfile ? emptyDeveloperProfileFormValues : currentValues),
+      [field]: value,
+    }));
+    if (isNewProfile) {
+      setEditedAfterDeletion(true);
+    }
   }
 
   return (
-    <form action={formAction} className="mt-8 space-y-5">
+    <form
+      action={formAction}
+      className="mt-8 space-y-5"
+      onSubmit={(event) => {
+        const submitter = event.nativeEvent.submitter;
+        setPendingAction(
+          submitter instanceof HTMLButtonElement && submitter.value === "delete"
+            ? "delete"
+            : "save",
+        );
+      }}
+    >
       {(
         [
           ["displayName", "Display name"],
@@ -61,7 +92,7 @@ export function DeveloperProfileForm({
               name={field}
               type="text"
               required
-              value={values[field]}
+              value={displayValues[field]}
               onChange={(event) =>
                 updateField(field, event.currentTarget.value)
               }
@@ -93,7 +124,7 @@ export function DeveloperProfileForm({
           name="bio"
           rows={5}
           required
-          value={values.bio}
+          value={displayValues.bio}
           onChange={(event) => updateField("bio", event.currentTarget.value)}
           aria-invalid={Boolean(state.fieldErrors?.bio)}
           aria-describedby={
@@ -123,7 +154,7 @@ export function DeveloperProfileForm({
           name="skills"
           rows={4}
           required
-          value={values.skills}
+          value={displayValues.skills}
           onChange={(event) => updateField("skills", event.currentTarget.value)}
           aria-invalid={Boolean(state.fieldErrors?.skills)}
           aria-describedby={
@@ -163,7 +194,7 @@ export function DeveloperProfileForm({
           min={0}
           step={1}
           required
-          value={values.yearsOfExperience}
+          value={displayValues.yearsOfExperience}
           onChange={(event) =>
             updateField("yearsOfExperience", event.currentTarget.value)
           }
@@ -196,7 +227,7 @@ export function DeveloperProfileForm({
           id="profile-availability"
           name="availability"
           required
-          value={values.availability}
+          value={displayValues.availability}
           onChange={(event) =>
             updateField("availability", event.currentTarget.value)
           }
@@ -233,7 +264,7 @@ export function DeveloperProfileForm({
           id="profile-portfolioLinks"
           name="portfolioLinks"
           rows={4}
-          value={values.portfolioLinks}
+          value={displayValues.portfolioLinks}
           onChange={(event) =>
             updateField("portfolioLinks", event.currentTarget.value)
           }
@@ -261,7 +292,7 @@ export function DeveloperProfileForm({
         )}
       </div>
 
-      {state.message && (
+      {state.message && state.status !== "idle" && (
         <p
           className={
             state.status === "success"
@@ -275,13 +306,44 @@ export function DeveloperProfileForm({
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-      >
-        {isPending ? "Saving profile..." : "Save profile"}
-      </button>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <button
+          type="submit"
+          name="intent"
+          value="save"
+          disabled={isPending}
+          className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        >
+          {isPending && pendingAction === "save"
+            ? "Saving profile..."
+            : "Save profile"}
+        </button>
+
+        {state.hasProfile && (
+          <button
+            type="submit"
+            name="intent"
+            value="delete"
+            formNoValidate
+            onClick={(event) => {
+              const confirmed = window.confirm(
+                "Delete your public profile? Your account and existing inquiries will be kept, and you can create a new profile later.",
+              );
+              if (!confirmed) {
+                event.preventDefault();
+              } else {
+                setEditedAfterDeletion(false);
+              }
+            }}
+            disabled={isPending}
+            className="w-full rounded-lg border border-red-300 px-5 py-3 text-sm font-semibold text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950 sm:w-auto"
+          >
+            {isPending && pendingAction === "delete"
+              ? "Deleting profile..."
+              : "Delete profile"}
+          </button>
+        )}
+      </div>
     </form>
   );
 }

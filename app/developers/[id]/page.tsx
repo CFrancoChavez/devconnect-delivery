@@ -37,7 +37,6 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
       >
         Back to directory
       </Link>
-
       <article className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
@@ -50,6 +49,12 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
             <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">
               {developer.title}
             </p>
+            <Link
+              href={`/developers/${developer.id}/inquiries/new`}
+              className="mt-4 inline-flex max-w-full whitespace-normal rounded-lg bg-blue-700 px-5 py-3 text-left text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              Send a project inquiry
+            </Link>
           </div>
           <span className="w-fit rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             {developer.availability}

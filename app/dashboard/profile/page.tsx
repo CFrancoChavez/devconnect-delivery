@@ -60,7 +60,10 @@ async function DeveloperProfileEditor() {
         </p>
       </header>
 
-      <DeveloperProfileForm initialValues={initialValues} />
+      <DeveloperProfileForm
+        initialValues={initialValues}
+        hasProfile={profile !== null}
+      />
     </section>
   );
 }

@@ -64,7 +64,7 @@ const profileSchema = z.object({
     ),
 });
 
-export async function saveDeveloperProfileAction(
+export async function developerProfileAction(
   _previousState: DeveloperProfileFormState,
   formData: FormData,
 ): Promise<DeveloperProfileFormState> {
@@ -76,6 +76,72 @@ export async function saveDeveloperProfileAction(
 
   if (access.status === "forbidden") {
     redirect("/dashboard");
+  }
+
+  const action = formData.get("intent");
+
+  if (action === "delete") {
+    try {
+      const profile = await prisma.developerProfile.findUnique({
+        where: { userId: access.userId },
+        select: { id: true },
+      });
+
+      if (!profile) {
+        return {
+          status: "error",
+          message: "Your profile could not be found. Refresh and try again.",
+          hasProfile: false,
+          action: "delete",
+        };
+      }
+
+      const result = await prisma.developerProfile.deleteMany({
+        where: { userId: access.userId },
+      });
+
+      if (result.count !== 1) {
+        return {
+          status: "error",
+          message: "Your profile could not be deleted. Refresh and try again.",
+          hasProfile: false,
+          action: "delete",
+        };
+      }
+
+      revalidatePath("/dashboard/profile");
+      revalidatePath("/developers");
+      revalidatePath(`/developers/${profile.id}`);
+
+      return {
+        status: "success",
+        message:
+          "Your public profile was deleted. Your account and existing inquiries are still available, and you can create a new profile below.",
+        hasProfile: false,
+        action: "delete",
+      };
+    } catch (error) {
+      console.error(
+        "[developer-profile] Delete failed:",
+        error instanceof Error ? error.name : "UnknownError",
+      );
+
+      return {
+        status: "error",
+        message: "We couldn't delete your profile. Please try again later.",
+        hasProfile: _previousState.hasProfile,
+        action: "delete",
+      };
+    }
+  }
+
+  if (action !== "save") {
+    return {
+      status: "error",
+      message: "Choose whether to save or delete your profile.",
+      hasProfile: _previousState.hasProfile,
+      action: null,
+    };
   }
 
   const parsed = profileSchema.safeParse({
@@ -94,6 +160,8 @@ export async function saveDeveloperProfileAction(
     return {
       status: "error",
       message: "Please correct the highlighted fields.",
+      hasProfile: _previousState.hasProfile,
+      action: "save",
       fieldErrors: {
         displayName: errors.displayName?.[0],
         professionalTitle: errors.professionalTitle?.[0],
@@ -128,6 +196,8 @@ export async function saveDeveloperProfileAction(
     return {
       status: "error",
       message: "We couldn't save your profile. Please try again later.",
+      hasProfile: _previousState.hasProfile,
+      action: "save",
     };
   }
 
@@ -138,6 +208,8 @@ export async function saveDeveloperProfileAction(
   return {
     status: "success",
     message: "Your profile has been saved.",
+    hasProfile: true,
+    action: "save",
     fieldErrors: {},
   };
 }

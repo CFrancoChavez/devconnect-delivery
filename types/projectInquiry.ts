@@ -24,8 +24,21 @@ export type ProjectInquiryCreateInput = {
   preferredTimeline?: string;
 };
 
+export type ProjectInquiryUpdateInput = Omit<
+  ProjectInquiryCreateInput,
+  "developerProfileId"
+>;
+
 export type ProjectInquiryCreateResponse = {
   inquiry: ProjectInquiryView;
+};
+
+export type ProjectInquiryUpdateResponse = {
+  inquiry: ProjectInquiryView;
+};
+
+export type ProjectInquiryArchiveResponse = {
+  archivedAt: string;
 };
 
 export type ProjectInquiryErrorResponse = {

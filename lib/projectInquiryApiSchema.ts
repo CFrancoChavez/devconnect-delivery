@@ -21,6 +21,10 @@ export const inquiryMutationResponseSchema = z.object({
   inquiry: projectInquiryViewSchema,
 });
 
+export const inquiryArchiveResponseSchema = z.object({
+  archivedAt: z.iso.datetime(),
+});
+
 export const inquiryErrorResponseSchema = z.object({
   error: z.string(),
   fieldErrors: z.record(z.string(), z.string()).optional(),

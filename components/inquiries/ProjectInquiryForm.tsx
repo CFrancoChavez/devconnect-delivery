@@ -23,6 +23,14 @@ type FieldErrors = Partial<
 const fieldClassName =
   "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50";
 
+const emptyValues = {
+  title: "",
+  description: "",
+  requiredSkills: "",
+  budget: "",
+  preferredTimeline: "",
+};
+
 function getFieldError(
   fieldErrors: Record<string, string>,
   field: keyof FieldErrors,
@@ -34,13 +42,7 @@ export function ProjectInquiryForm({
   developerProfileId,
   developerName,
 }: ProjectInquiryFormProps) {
-  const [values, setValues] = useState({
-    title: "",
-    description: "",
-    requiredSkills: "",
-    budget: "",
-    preferredTimeline: "",
-  });
+  const [values, setValues] = useState(emptyValues);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
@@ -49,12 +51,17 @@ export function ProjectInquiryForm({
   function updateField(field: keyof typeof values, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
     setFieldErrors((current) => ({ ...current, [field]: undefined }));
+    if (isSuccess) {
+      setMessage("");
+      setIsSuccess(false);
+    }
   }
 
   async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setIsPending(true);
     setMessage("");
+    setIsSuccess(false);
     setFieldErrors({});
 
     const payload: ProjectInquiryCreateInput = {
@@ -115,8 +122,10 @@ export function ProjectInquiryForm({
         return;
       }
 
-      setIsSuccess(true);
+      setValues(emptyValues);
+      setFieldErrors({});
       setMessage("Your inquiry was sent successfully.");
+      setIsSuccess(true);
     } catch {
       setMessage("We couldn't reach the server. Your entries are still here.");
     } finally {
@@ -323,14 +332,16 @@ export function ProjectInquiryForm({
           </p>
         )}
 
-        {isSuccess ? (
-          <Link
-            href="/dashboard/inquiries"
-            className="inline-flex rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            View your inquiries
-          </Link>
-        ) : (
+        <div className="flex flex-wrap gap-3">
+          {isSuccess && (
+            <Link
+              href="/dashboard/inquiries"
+              className="inline-flex rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              View your inquiries
+            </Link>
+          )}
+
           <button
             type="submit"
             disabled={isPending}
@@ -338,7 +349,7 @@ export function ProjectInquiryForm({
           >
             {isPending ? "Sending inquiry..." : "Send inquiry"}
           </button>
-        )}
+        </div>
       </form>
     </section>
   );

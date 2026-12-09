@@ -2,13 +2,16 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
+  inquiryArchiveResponseSchema,
   inquiryErrorResponseSchema,
   inquiryListResponseSchema,
   inquiryMutationResponseSchema,
 } from "@/lib/projectInquiryApiSchema";
+import { ProjectInquiryEditForm } from "@/components/inquiries/ProjectInquiryEditForm";
 import type { InquiryRole, ProjectInquiryView } from "@/types/projectInquiry";
 import type {
   ProjectInquiryAcceptResponse,
+  ProjectInquiryArchiveResponse,
   ProjectInquiryListResponse,
 } from "@/types/projectInquiry";
 
@@ -63,7 +66,8 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [acceptingId, setAcceptingId] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [mutatingId, setMutatingId] = useState<string | null>(null);
 
   const loadInquiries = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -113,14 +117,17 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
     return () => controller.abort();
   }, []);
 
-  async function acceptInquiry(inquiryId: string) {
-    setAcceptingId(inquiryId);
+  async function respondToInquiry(
+    inquiryId: string,
+    decision: "accept" | "decline",
+  ) {
+    setMutatingId(inquiryId);
     setError("");
     setNotice("");
 
     try {
       const response = await fetch(
-        `/api/inquiries/${encodeURIComponent(inquiryId)}/accept`,
+        `/api/inquiries/${encodeURIComponent(inquiryId)}/${decision}`,
         { method: "POST" },
       );
       const body: unknown = await response.json();
@@ -130,7 +137,7 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
         setError(
           parsedError.success
             ? parsedError.data.error
-            : "We couldn't accept this inquiry. Please try again.",
+            : `We couldn't ${decision} this inquiry. Please try again.`,
         );
         return;
       }
@@ -138,7 +145,7 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
       const result = inquiryMutationResponseSchema.safeParse(body);
       if (!result.success) {
         setError(
-          "We couldn't confirm the inquiry status. Refresh and try again.",
+          `We couldn't confirm the inquiry ${decision}. Refresh and try again.`,
         );
         return;
       }
@@ -149,11 +156,65 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
           inquiry.id === inquiryId ? responseData.inquiry : inquiry,
         ),
       );
-      setNotice("Inquiry accepted.");
+      setNotice(
+        decision === "accept" ? "Inquiry accepted." : "Inquiry declined.",
+      );
     } catch {
-      setError("We couldn't reach the server. Please try again.");
+      setError(`We couldn't reach the server to ${decision} this inquiry.`);
     } finally {
-      setAcceptingId(null);
+      setMutatingId(null);
+    }
+  }
+
+  async function archiveInquiry(inquiryId: string) {
+    const confirmed = window.confirm(
+      "Archive this pending inquiry? It will disappear from your active inquiry lists.",
+    );
+    if (!confirmed) {
+      return;
+    }
+
+    setMutatingId(inquiryId);
+    setError("");
+    setNotice("");
+
+    try {
+      const response = await fetch(
+        `/api/inquiries/${encodeURIComponent(inquiryId)}/archive`,
+        { method: "POST" },
+      );
+      const body: unknown = await response.json();
+
+      if (!response.ok) {
+        const parsedError = inquiryErrorResponseSchema.safeParse(body);
+        setError(
+          parsedError.success
+            ? parsedError.data.error
+            : "We couldn't archive this inquiry. Please try again.",
+        );
+        return;
+      }
+
+      const result = inquiryArchiveResponseSchema.safeParse(body);
+      if (!result.success) {
+        setError("We couldn't confirm the archive. Refresh and try again.");
+        return;
+      }
+
+      const responseData: ProjectInquiryArchiveResponse = result.data;
+      if (!responseData.archivedAt) {
+        setError("We couldn't confirm the archive. Refresh and try again.");
+        return;
+      }
+
+      setInquiries((current) =>
+        current.filter((inquiry) => inquiry.id !== inquiryId),
+      );
+      setNotice("Inquiry archived and removed from active lists.");
+    } catch {
+      setError("We couldn't reach the server to archive this inquiry.");
+    } finally {
+      setMutatingId(null);
     }
   }
 
@@ -183,7 +244,7 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
             setNotice("");
             void loadInquiries();
           }}
-          disabled={isLoading || acceptingId !== null}
+          disabled={isLoading || mutatingId !== null || editingId !== null}
           className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-800 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"
         >
           Refresh
@@ -226,55 +287,119 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
               key={inquiry.id}
               className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800"
             >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                    {role === "CLIENT" ? "Developer" : "From"}:{" "}
-                    {inquiry.counterpartName}
+              {role === "CLIENT" && editingId === inquiry.id ? (
+                <ProjectInquiryEditForm
+                  inquiry={inquiry}
+                  onCancel={() => setEditingId(null)}
+                  onSaved={(updatedInquiry) => {
+                    setInquiries((current) =>
+                      current.map((item) =>
+                        item.id === inquiry.id ? updatedInquiry : item,
+                      ),
+                    );
+                    setEditingId(null);
+                    setError("");
+                    setNotice("Inquiry updated.");
+                  }}
+                />
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                        {role === "CLIENT" ? "Developer" : "From"}:{" "}
+                        {inquiry.counterpartName}
+                      </p>
+                      <h2 className="mt-1 text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                        {inquiry.title}
+                      </h2>
+                    </div>
+                    <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                      {inquiryStatusLabels[inquiry.status]}
+                    </span>
+                  </div>
+
+                  <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+                    {inquiry.description}
                   </p>
-                  <h2 className="mt-1 text-lg font-semibold text-zinc-950 dark:text-zinc-50">
-                    {inquiry.title}
-                  </h2>
-                </div>
-                <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                  {inquiryStatusLabels[inquiry.status]}
-                </span>
-              </div>
 
-              <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-zinc-700 dark:text-zinc-300">
-                {inquiry.description}
-              </p>
+                  {inquiry.requiredSkills.length > 0 && (
+                    <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+                      Skills: {inquiry.requiredSkills.join(", ")}
+                    </p>
+                  )}
+                  {inquiry.budget && (
+                    <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                      Budget: {inquiry.budget}
+                    </p>
+                  )}
+                  {inquiry.preferredTimeline && (
+                    <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                      Preferred timeline: {inquiry.preferredTimeline}
+                    </p>
+                  )}
+                  <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+                    Sent {formatCreatedAt(inquiry.createdAt)}
+                  </p>
 
-              {inquiry.requiredSkills.length > 0 && (
-                <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
-                  Skills: {inquiry.requiredSkills.join(", ")}
-                </p>
-              )}
-              {inquiry.budget && (
-                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-                  Budget: {inquiry.budget}
-                </p>
-              )}
-              {inquiry.preferredTimeline && (
-                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-                  Preferred timeline: {inquiry.preferredTimeline}
-                </p>
-              )}
-              <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-                Sent {formatCreatedAt(inquiry.createdAt)}
-              </p>
-
-              {role === "DEVELOPER" && inquiry.status === "PENDING" && (
-                <button
-                  type="button"
-                  onClick={() => void acceptInquiry(inquiry.id)}
-                  disabled={acceptingId !== null}
-                  className="mt-4 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {acceptingId === inquiry.id
-                    ? "Accepting..."
-                    : "Accept inquiry"}
-                </button>
+                  {inquiry.status === "PENDING" && (
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      {role === "CLIENT" ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setNotice("");
+                              setError("");
+                              setEditingId(inquiry.id);
+                            }}
+                            disabled={mutatingId !== null || editingId !== null}
+                            className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            Edit inquiry
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void archiveInquiry(inquiry.id)}
+                            disabled={mutatingId !== null || editingId !== null}
+                            className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-800 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                          >
+                            {mutatingId === inquiry.id
+                              ? "Archiving..."
+                              : "Archive inquiry"}
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void respondToInquiry(inquiry.id, "accept")
+                            }
+                            disabled={mutatingId !== null}
+                            className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            {mutatingId === inquiry.id
+                              ? "Updating..."
+                              : "Accept inquiry"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void respondToInquiry(inquiry.id, "decline")
+                            }
+                            disabled={mutatingId !== null}
+                            className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-800 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                          >
+                            {mutatingId === inquiry.id
+                              ? "Updating..."
+                              : "Decline inquiry"}
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </>
               )}
             </li>
           ))}

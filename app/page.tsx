@@ -10,10 +10,7 @@ export default function Home() {
         <h1 className="mt-3 max-w-2xl text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
           Find independent developers for your next project.
         </h1>
-        <ButtonLink
-          href="/developers"
-          className="mt-8"
-        >
+        <ButtonLink href="/developers" className="mt-8">
           Browse developers
         </ButtonLink>
       </div>

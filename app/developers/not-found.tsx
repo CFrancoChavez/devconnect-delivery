@@ -11,10 +11,7 @@ export default function DevelopersNotFound() {
         <p className="mt-3 text-zinc-600 dark:text-zinc-400">
           This public developer profile does not exist.
         </p>
-        <ButtonLink
-          href="/developers"
-          className="mt-6"
-        >
+        <ButtonLink href="/developers" className="mt-6">
           Back to directory
         </ButtonLink>
       </div>

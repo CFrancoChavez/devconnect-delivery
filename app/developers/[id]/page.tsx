@@ -40,7 +40,7 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
       >
         Back to directory
       </Link>
-        <Card as="article" className="mt-6">
+      <Card as="article" className="mt-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
@@ -52,12 +52,12 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
             <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">
               {developer.title}
             </p>
-          <ButtonLink
+            <ButtonLink
               href={`/developers/${developer.id}/inquiries/new`}
               className="mt-4 max-w-full whitespace-normal text-left"
             >
               Send a project inquiry
-          </ButtonLink>  
+            </ButtonLink>
           </div>
           <span className="w-fit rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             {developer.availability}

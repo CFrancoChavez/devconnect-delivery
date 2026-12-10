@@ -51,7 +51,7 @@ async function DeveloperProfileEditor() {
     : emptyDeveloperProfileFormValues;
 
   return (
-     <Card>
+    <Card>
       <header>
         <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
           Developer profile

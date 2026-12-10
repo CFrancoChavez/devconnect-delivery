@@ -12,9 +12,15 @@ type PageContainerProps = {
   className?: string;
 };
 
-export function PageContainer({ children, size = "md", className = "" }: PageContainerProps) {
+export function PageContainer({
+  children,
+  size = "md",
+  className = "",
+}: PageContainerProps) {
   return (
-    <main className={`mx-auto min-h-screen w-full ${widths[size]} px-6 py-12 sm:px-8 sm:py-16 ${className}`}>
+    <main
+      className={`mx-auto min-h-screen w-full ${widths[size]} px-6 py-12 sm:px-8 sm:py-16 ${className}`}
+    >
       {children}
     </main>
   );

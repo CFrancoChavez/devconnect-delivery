@@ -37,7 +37,7 @@ async function AuthenticatedDashboard() {
         <p className="mt-4">
           <Link
             href="/dashboard/profile"
-            className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
+            className="text-sm font-semibold text-blue-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
           >
             Create or edit your developer profile
           </Link>
@@ -46,7 +46,7 @@ async function AuthenticatedDashboard() {
       <p className="mt-4">
         <Link
           href="/dashboard/inquiries"
-          className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
+          className="text-sm font-semibold text-blue-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
         >
           View your project inquiries
         </Link>

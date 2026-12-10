@@ -50,7 +50,7 @@ async function NewInquiryContent({ params }: NewInquiryPageProps) {
     <main className="mx-auto min-h-screen w-full max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
       <Link
         href={`/developers/${id}`}
-        className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
+        className="text-sm font-semibold text-blue-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
       >
         Back to developer profile
       </Link>

@@ -155,7 +155,7 @@ export function ProjectInquiryEditForm({
         {fieldErrors.title && (
           <p
             id={`inquiry-${inquiry.id}-title-error`}
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {fieldErrors.title}
           </p>
@@ -189,7 +189,7 @@ export function ProjectInquiryEditForm({
         {fieldErrors.description && (
           <p
             id={`inquiry-${inquiry.id}-description-error`}
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {fieldErrors.description}
           </p>
@@ -227,7 +227,7 @@ export function ProjectInquiryEditForm({
         {fieldErrors.requiredSkills && (
           <p
             id={`inquiry-${inquiry.id}-skills-error`}
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {fieldErrors.requiredSkills}
           </p>
@@ -262,7 +262,7 @@ export function ProjectInquiryEditForm({
           {fieldErrors.budget && (
             <p
               id={`inquiry-${inquiry.id}-budget-error`}
-              className="mt-1 text-sm text-red-700 dark:text-red-400"
+              className="mt-1 text-sm text-red-800 dark:text-red-300"
             >
               {fieldErrors.budget}
             </p>
@@ -295,7 +295,7 @@ export function ProjectInquiryEditForm({
           {fieldErrors.preferredTimeline && (
             <p
               id={`inquiry-${inquiry.id}-timeline-error`}
-              className="mt-1 text-sm text-red-700 dark:text-red-400"
+              className="mt-1 text-sm text-red-800 dark:text-red-300"
             >
               {fieldErrors.preferredTimeline}
             </p>
@@ -304,7 +304,7 @@ export function ProjectInquiryEditForm({
       </div>
 
       {error && (
-        <p className="text-sm text-red-700 dark:text-red-400" role="alert">
+        <p className="text-sm text-red-800 dark:text-red-300" role="alert">
           {error}
         </p>
       )}
@@ -321,7 +321,7 @@ export function ProjectInquiryEditForm({
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-lg bg-blue-800 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending ? "Saving..." : "Save changes"}
         </button>

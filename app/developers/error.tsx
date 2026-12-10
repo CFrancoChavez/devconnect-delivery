@@ -21,7 +21,7 @@ export default function DevelopersError({
         <button
           type="button"
           onClick={retry}
-          className="mt-6 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="mt-6 rounded-lg bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           Try again
         </button>

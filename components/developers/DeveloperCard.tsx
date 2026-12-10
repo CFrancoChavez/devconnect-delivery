@@ -39,7 +39,7 @@ export function DeveloperCard({ developer }: DeveloperCardProps) {
 
       <Link
         href={`/developers/${developer.id}`}
-        className="mt-6 inline-flex text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
+        className="mt-6 inline-flex text-sm font-semibold text-blue-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
         aria-label={`View ${developer.name}'s profile`}
       >
         View profile

@@ -19,12 +19,12 @@ async function NavigationLinks() {
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-      <Link href="/" className="hover:text-blue-700 dark:hover:text-blue-400">
+      <Link href="/" className="hover:text-blue-800 dark:hover:text-blue-400">
         Home
       </Link>
       <Link
         href="/developers"
-        className="hover:text-blue-700 dark:hover:text-blue-400"
+        className="hover:text-blue-800 dark:hover:text-blue-400"
       >
         Developers
       </Link>
@@ -32,7 +32,7 @@ async function NavigationLinks() {
         <>
           <Link
             href="/dashboard"
-            className="hover:text-blue-700 dark:hover:text-blue-400"
+            className="hover:text-blue-800 dark:hover:text-blue-400"
           >
             Dashboard
           </Link>
@@ -44,13 +44,13 @@ async function NavigationLinks() {
         <>
           <Link
             href="/login"
-            className="hover:text-blue-700 dark:hover:text-blue-400"
+            className="hover:text-blue-800 dark:hover:text-blue-400"
           >
             Sign in
           </Link>
           <Link
             href="/register"
-            className="hover:text-blue-700 dark:hover:text-blue-400"
+            className="hover:text-blue-800 dark:hover:text-blue-400"
           >
             Register
           </Link>

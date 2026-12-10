@@ -35,7 +35,7 @@ export function RegisterForm() {
         {state.fieldErrors?.email && (
           <p
             id="register-email-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.email}
           </p>
@@ -64,7 +64,7 @@ export function RegisterForm() {
         {state.fieldErrors?.password && (
           <p
             id="register-password-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.password}
           </p>
@@ -95,7 +95,7 @@ export function RegisterForm() {
         {state.fieldErrors?.confirmPassword && (
           <p
             id="register-confirm-password-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.confirmPassword}
           </p>
@@ -129,7 +129,7 @@ export function RegisterForm() {
         {state.fieldErrors?.role && (
           <p
             id="register-role-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.role}
           </p>
@@ -137,7 +137,7 @@ export function RegisterForm() {
       </div>
 
       {state.message && (
-        <p className="text-sm text-red-700 dark:text-red-400" role="alert">
+        <p className="text-sm text-red-800 dark:text-red-300" role="alert">
           {state.message}
         </p>
       )}
@@ -145,7 +145,7 @@ export function RegisterForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-lg bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending ? "Creating account..." : "Create account"}
       </button>
@@ -154,7 +154,7 @@ export function RegisterForm() {
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-semibold text-blue-700 underline-offset-4 hover:underline dark:text-blue-400"
+          className="font-semibold text-blue-800 underline-offset-4 hover:underline dark:text-blue-400"
         >
           Sign in
         </Link>

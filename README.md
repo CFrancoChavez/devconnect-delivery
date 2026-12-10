@@ -86,7 +86,7 @@ All inquiry endpoints require an authenticated session and return JSON. Errors u
 | `GET`   | `/api/inquiries`              | Any       | Lists the active inquiries sent or received by the user  |
 | `POST`  | `/api/inquiries`              | CLIENT    | Creates an inquiry for a developer with a public profile |
 | `PATCH` | `/api/inquiries/[id]`         | CLIENT    | Edits one of the client's own pending inquiries          |
-| `POST`  | `/api/inquiries/[id]/archive` | CLIENT    | Archives one of the client's own inquiries               |
+| `POST`  | `/api/inquiries/[id]/archive` | CLIENT    | Archives one of the client's own pending inquiries       |
 | `POST`  | `/api/inquiries/[id]/accept`  | DEVELOPER | Accepts a pending inquiry directed to the developer      |
 | `POST`  | `/api/inquiries/[id]/decline` | DEVELOPER | Declines a pending inquiry directed to the developer     |
 

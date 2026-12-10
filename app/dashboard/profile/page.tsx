@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { DeveloperProfileForm } from "@/components/developers/DeveloperProfileForm";
+import { Card } from "@/components/ui/Card";
+import { PageContainer } from "@/components/ui/PageContainer";
 import { getDeveloperAccess } from "@/lib/developerProfileAccess";
 import { prisma } from "@/lib/prisma";
 import { emptyDeveloperProfileFormValues } from "@/types/developerProfileForm";
@@ -49,7 +51,7 @@ async function DeveloperProfileEditor() {
     : emptyDeveloperProfileFormValues;
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 sm:p-8">
+    <Card>
       <header>
         <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
           Developer profile
@@ -64,13 +66,13 @@ async function DeveloperProfileEditor() {
         initialValues={initialValues}
         hasProfile={profile !== null}
       />
-    </section>
+    </Card>
   );
 }
 
 export default function DeveloperProfilePage() {
   return (
-    <main className="mx-auto min-h-screen w-full max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
+    <PageContainer>
       <Link
         href="/dashboard"
         className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
@@ -92,6 +94,6 @@ export default function DeveloperProfilePage() {
           <DeveloperProfileEditor />
         </div>
       </Suspense>
-    </main>
+    </PageContainer>
   );
 }

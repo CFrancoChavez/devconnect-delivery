@@ -6,6 +6,8 @@ import { Suspense } from "react";
 import { auth } from "@/auth";
 import { LogoutButton } from "@/components/auth/LogoutButton";
 import { logoutAction } from "@/app/actions/auth";
+import { Card } from "@/components/ui/Card";
+import { PageContainer } from "@/components/ui/PageContainer";
 
 export const metadata: Metadata = {
   title: "Dashboard | DevConnect",
@@ -21,7 +23,7 @@ async function AuthenticatedDashboard() {
   }
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 sm:p-8">
+    <Card>
       <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
         Welcome to your dashboard
       </h1>
@@ -52,13 +54,13 @@ async function AuthenticatedDashboard() {
       <form action={logoutAction} className="mt-6">
         <LogoutButton />
       </form>
-    </section>
+    </Card>
   );
 }
 
 export default function DashboardPage() {
   return (
-    <main className="mx-auto min-h-screen w-full max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
+    <PageContainer>
       <Suspense
         fallback={
           <p
@@ -72,6 +74,6 @@ export default function DashboardPage() {
       >
         <AuthenticatedDashboard />
       </Suspense>
-    </main>
+    </PageContainer>
   );
 }

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export default function DevelopersNotFound() {
   return (
@@ -11,12 +11,9 @@ export default function DevelopersNotFound() {
         <p className="mt-3 text-zinc-600 dark:text-zinc-400">
           This public developer profile does not exist.
         </p>
-        <Link
-          href="/developers"
-          className="mt-6 inline-flex rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
+        <ButtonLink href="/developers" className="mt-6">
           Back to directory
-        </Link>
+        </ButtonLink>
       </div>
     </main>
   );

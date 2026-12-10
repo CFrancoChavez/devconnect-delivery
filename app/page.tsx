@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export default function Home() {
   return (
@@ -10,12 +10,9 @@ export default function Home() {
         <h1 className="mt-3 max-w-2xl text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
           Find independent developers for your next project.
         </h1>
-        <Link
-          href="/developers"
-          className="mt-8 inline-flex rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
+        <ButtonLink href="/developers" className="mt-8">
           Browse developers
-        </Link>
+        </ButtonLink>
       </div>
     </main>
   );

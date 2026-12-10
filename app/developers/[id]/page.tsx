@@ -36,7 +36,7 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
     <PageContainer>
       <Link
         href="/developers"
-        className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
+        className="text-sm font-semibold text-blue-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
       >
         Back to directory
       </Link>
@@ -66,7 +66,7 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
 
         <dl className="mt-8 grid gap-6 border-t border-zinc-200 pt-6 dark:border-zinc-800 sm:grid-cols-2">
           <div>
-            <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+            <dt className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
               Experience
             </dt>
             <dd className="mt-1 text-zinc-950 dark:text-zinc-50">
@@ -74,7 +74,7 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
             </dd>
           </div>
           <div>
-            <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+            <dt className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
               Availability
             </dt>
             <dd className="mt-1 text-zinc-950 dark:text-zinc-50">
@@ -119,7 +119,7 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
                   href={link}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm font-medium text-blue-700 underline underline-offset-4 dark:text-blue-400"
+                  className="text-sm font-medium text-blue-800 underline underline-offset-4 dark:text-blue-400"
                 >
                   {link}
                 </a>

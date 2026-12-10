@@ -103,7 +103,7 @@ export function DeveloperProfileForm({
             {error && (
               <p
                 id={`profile-${field}-error`}
-                className="mt-1 text-sm text-red-700 dark:text-red-400"
+                className="mt-1 text-sm text-red-800 dark:text-red-300"
               >
                 {error}
               </p>
@@ -135,7 +135,7 @@ export function DeveloperProfileForm({
         {state.fieldErrors?.bio && (
           <p
             id="profile-bio-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.bio}
           </p>
@@ -173,7 +173,7 @@ export function DeveloperProfileForm({
         {state.fieldErrors?.skills && (
           <p
             id="profile-skills-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.skills}
           </p>
@@ -209,7 +209,7 @@ export function DeveloperProfileForm({
         {state.fieldErrors?.yearsOfExperience && (
           <p
             id="profile-yearsOfExperience-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.yearsOfExperience}
           </p>
@@ -246,7 +246,7 @@ export function DeveloperProfileForm({
         {state.fieldErrors?.availability && (
           <p
             id="profile-availability-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.availability}
           </p>
@@ -285,7 +285,7 @@ export function DeveloperProfileForm({
         {state.fieldErrors?.portfolioLinks && (
           <p
             id="profile-portfolioLinks-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.portfolioLinks}
           </p>
@@ -296,8 +296,8 @@ export function DeveloperProfileForm({
         <p
           className={
             state.status === "success"
-              ? "text-sm text-green-800 dark:text-green-200"
-              : "text-sm text-red-700 dark:text-red-400"
+              ? "text-sm text-green-900 dark:text-green-200"
+              : "text-sm text-red-800 dark:text-red-300"
           }
           role={state.status === "success" ? "status" : "alert"}
           aria-live="polite"
@@ -312,7 +312,7 @@ export function DeveloperProfileForm({
           name="intent"
           value="save"
           disabled={isPending}
-          className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="w-full rounded-lg bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {isPending && pendingAction === "save"
             ? "Saving profile..."
@@ -336,7 +336,7 @@ export function DeveloperProfileForm({
               }
             }}
             disabled={isPending}
-            className="w-full rounded-lg border border-red-300 px-5 py-3 text-sm font-semibold text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950 sm:w-auto"
+            className="w-full rounded-lg border border-red-300 px-5 py-3 text-sm font-semibold text-red-800 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950 sm:w-auto"
           >
             {isPending && pendingAction === "delete"
               ? "Deleting profile..."

@@ -252,13 +252,13 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
       </div>
 
       {error && (
-        <p className="mt-6 text-sm text-red-700 dark:text-red-400" role="alert">
+        <p className="mt-6 text-sm text-red-800 dark:text-red-300" role="alert">
           {error}
         </p>
       )}
       {notice && (
         <p
-          className="mt-6 text-sm text-green-800 dark:text-green-200"
+          className="mt-6 text-sm text-green-900 dark:text-green-200"
           role="status"
           aria-live="polite"
         >
@@ -338,7 +338,7 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
                       Preferred timeline: {inquiry.preferredTimeline}
                     </p>
                   )}
-                  <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-3 text-xs text-zinc-600 dark:text-zinc-400">
                     Sent {formatCreatedAt(inquiry.createdAt)}
                   </p>
 
@@ -354,7 +354,7 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
                               setEditingId(inquiry.id);
                             }}
                             disabled={mutatingId !== null || editingId !== null}
-                            className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-lg bg-blue-800 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             Edit inquiry
                           </button>
@@ -377,7 +377,7 @@ export function ProjectInquiryPanel({ role }: ProjectInquiryPanelProps) {
                               void respondToInquiry(inquiry.id, "accept")
                             }
                             disabled={mutatingId !== null}
-                            className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-lg bg-blue-800 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {mutatingId === inquiry.id
                               ? "Updating..."

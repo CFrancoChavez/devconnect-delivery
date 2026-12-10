@@ -23,7 +23,7 @@ export function LoginForm({ registered }: LoginFormProps) {
     <form action={formAction} className="mt-6 space-y-5">
       {registered && (
         <p
-          className="rounded-lg bg-green-50 p-3 text-sm text-green-800 dark:bg-green-950 dark:text-green-200"
+          className="rounded-lg bg-green-50 p-3 text-sm text-green-900 dark:bg-green-950 dark:text-green-200"
           role="status"
         >
           Your account is ready. Sign in to continue.
@@ -52,7 +52,7 @@ export function LoginForm({ registered }: LoginFormProps) {
         {state.fieldErrors?.email && (
           <p
             id="login-email-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.email}
           </p>
@@ -81,7 +81,7 @@ export function LoginForm({ registered }: LoginFormProps) {
         {state.fieldErrors?.password && (
           <p
             id="login-password-error"
-            className="mt-1 text-sm text-red-700 dark:text-red-400"
+            className="mt-1 text-sm text-red-800 dark:text-red-300"
           >
             {state.fieldErrors.password}
           </p>
@@ -89,7 +89,7 @@ export function LoginForm({ registered }: LoginFormProps) {
       </div>
 
       {state.message && (
-        <p className="text-sm text-red-700 dark:text-red-400" role="alert">
+        <p className="text-sm text-red-800 dark:text-red-300" role="alert">
           {state.message}
         </p>
       )}
@@ -97,7 +97,7 @@ export function LoginForm({ registered }: LoginFormProps) {
       <button
         type="submit"
         disabled={isPending || state.status === "success"}
-        className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-lg bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending ? "Signing in..." : "Sign in"}
       </button>
@@ -106,7 +106,7 @@ export function LoginForm({ registered }: LoginFormProps) {
         Need an account?{" "}
         <Link
           href="/register"
-          className="font-semibold text-blue-700 underline-offset-4 hover:underline dark:text-blue-400"
+          className="font-semibold text-blue-800 underline-offset-4 hover:underline dark:text-blue-400"
         >
           Register
         </Link>

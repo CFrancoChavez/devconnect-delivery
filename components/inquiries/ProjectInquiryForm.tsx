@@ -170,7 +170,7 @@ export function ProjectInquiryForm({
           {fieldErrors.title && (
             <p
               id="inquiry-title-error"
-              className="mt-1 text-sm text-red-700 dark:text-red-400"
+              className="mt-1 text-sm text-red-800 dark:text-red-300"
             >
               {fieldErrors.title}
             </p>
@@ -203,7 +203,7 @@ export function ProjectInquiryForm({
           {fieldErrors.description && (
             <p
               id="inquiry-description-error"
-              className="mt-1 text-sm text-red-700 dark:text-red-400"
+              className="mt-1 text-sm text-red-800 dark:text-red-300"
             >
               {fieldErrors.description}
             </p>
@@ -242,7 +242,7 @@ export function ProjectInquiryForm({
           {fieldErrors.requiredSkills && (
             <p
               id="inquiry-skills-error"
-              className="mt-1 text-sm text-red-700 dark:text-red-400"
+              className="mt-1 text-sm text-red-800 dark:text-red-300"
             >
               {fieldErrors.requiredSkills}
             </p>
@@ -276,7 +276,7 @@ export function ProjectInquiryForm({
             {fieldErrors.budget && (
               <p
                 id="inquiry-budget-error"
-                className="mt-1 text-sm text-red-700 dark:text-red-400"
+                className="mt-1 text-sm text-red-800 dark:text-red-300"
               >
                 {fieldErrors.budget}
               </p>
@@ -310,7 +310,7 @@ export function ProjectInquiryForm({
             {fieldErrors.preferredTimeline && (
               <p
                 id="inquiry-timeline-error"
-                className="mt-1 text-sm text-red-700 dark:text-red-400"
+                className="mt-1 text-sm text-red-800 dark:text-red-300"
               >
                 {fieldErrors.preferredTimeline}
               </p>
@@ -322,8 +322,8 @@ export function ProjectInquiryForm({
           <p
             className={
               isSuccess
-                ? "text-sm text-green-800 dark:text-green-200"
-                : "text-sm text-red-700 dark:text-red-400"
+                ? "text-sm text-green-900 dark:text-green-200"
+                : "text-sm text-red-800 dark:text-red-300"
             }
             role={isSuccess ? "status" : "alert"}
             aria-live="polite"
@@ -336,7 +336,7 @@ export function ProjectInquiryForm({
           {isSuccess && (
             <Link
               href="/dashboard/inquiries"
-              className="inline-flex rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="inline-flex rounded-lg bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               View your inquiries
             </Link>
@@ -345,7 +345,7 @@ export function ProjectInquiryForm({
           <button
             type="submit"
             disabled={isPending}
-            className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            className="w-full rounded-lg bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {isPending ? "Sending inquiry..." : "Send inquiry"}
           </button>

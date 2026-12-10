@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getPublicDeveloperProfile } from "@/lib/developerProfiles";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Card } from "@/components/ui/Card";
+import { PageContainer } from "@/components/ui/PageContainer";
 
 type DeveloperProfilePageProps = {
   params: Promise<{ id: string }>;
@@ -30,14 +33,14 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
+    <PageContainer>
       <Link
         href="/developers"
         className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-400"
       >
         Back to directory
       </Link>
-      <article className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 sm:p-8">
+        <Card as="article" className="mt-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
@@ -49,12 +52,12 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
             <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">
               {developer.title}
             </p>
-            <Link
+          <ButtonLink
               href={`/developers/${developer.id}/inquiries/new`}
-              className="mt-4 inline-flex max-w-full whitespace-normal rounded-lg bg-blue-700 px-5 py-3 text-left text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="mt-4 max-w-full whitespace-normal text-left"
             >
               Send a project inquiry
-            </Link>
+          </ButtonLink>  
           </div>
           <span className="w-fit rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             {developer.availability}
@@ -124,8 +127,8 @@ async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
             ))}
           </ul>
         </section>
-      </article>
-    </main>
+      </Card>
+    </PageContainer>
   );
 }
 

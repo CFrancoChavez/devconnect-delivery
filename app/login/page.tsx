@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoginForm } from "@/components/auth/LoginForm";
+import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
   title: "Sign In | DevConnect",
@@ -25,7 +26,7 @@ async function LoginPageContent({ searchParams }: LoginPageProps) {
 export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="mx-auto flex min-h-screen max-w-xl items-center px-6 py-12">
-      <section className="w-full rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 sm:p-8">
+      <Card className="w-full">
         <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
           Sign in to DevConnect
         </h1>
@@ -44,7 +45,7 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
         >
           <LoginPageContent searchParams={searchParams} />
         </Suspense>
-      </section>
+      </Card>
     </main>
   );
 }
